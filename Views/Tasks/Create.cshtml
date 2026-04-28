@@ -1,0 +1,165 @@
+﻿@{
+    ViewData["Title"] = "Yeni Task";
+}
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="utf-8" />
+    <title>Yeni Task</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f0f4f8;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #1e3a5f, #2d6a9f);
+            padding: 14px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+            .navbar .brand {
+                font-size: 18px;
+                font-weight: 700;
+            }
+
+            .navbar .nav-links a {
+                color: white;
+                text-decoration: none;
+                margin-left: 20px;
+                font-size: 14px;
+                opacity: 0.85;
+            }
+
+                .navbar .nav-links a:hover {
+                    opacity: 1;
+                }
+
+        .container {
+            max-width: 480px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 36px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+            .card h2 {
+                color: #1e3a5f;
+                margin-bottom: 24px;
+                font-size: 20px;
+            }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+            .form-group label {
+                display: block;
+                font-size: 13px;
+                font-weight: 600;
+                color: #444;
+                margin-bottom: 6px;
+            }
+
+            .form-group input,
+            .form-group select {
+                width: 100%;
+                padding: 10px 14px;
+                border: 1.5px solid #ddd;
+                border-radius: 8px;
+                font-size: 14px;
+                outline: none;
+                transition: border-color 0.2s;
+            }
+
+                .form-group input:focus,
+                .form-group select:focus {
+                    border-color: #2d6a9f;
+                }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #1e3a5f, #2d6a9f);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: opacity 0.2s;
+        }
+
+            .btn-submit:hover {
+                opacity: 0.9;
+            }
+
+        .btn-back {
+            display: block;
+            text-align: center;
+            margin-top: 14px;
+            color: #2d6a9f;
+            text-decoration: none;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <span class="brand">📋 Task Manager</span>
+        <div class="nav-links">
+            <a href="/tasks">Bütün Tasklar</a>
+            <a href="/tasks/my">Mənim Tasklarım</a>
+            <a href="/Account/Logout">Çıxış (@User.Identity!.Name)</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h2>➕ Yeni Task Əlavə Et</h2>
+            <form method="post" action="/tasks/create">
+                <div class="form-group">
+                    <label>Başlıq</label>
+                    <input type="text" name="title" placeholder="Task başlığı..." required />
+                </div>
+                <div class="form-group">
+                    <label>Sahib (Owner)</label>
+                    <select name="owner">
+                        <option value="admin">admin</option>
+                        <option value="user1">user1</option>
+                        <option value="user2">user2</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select name="status">
+                        <option value="New">New</option>
+                        <option value="Done">Done</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit">Əlavə Et</button>
+            </form>
+            <a href="/tasks" class="btn-back">← Geri qayıt</a>
+        </div>
+    </div>
+
+</body>
+</html> 

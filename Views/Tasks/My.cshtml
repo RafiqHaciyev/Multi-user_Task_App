@@ -1,0 +1,195 @@
+﻿@model List<Multi_user_Task_App.Models.TaskItem>
+@{
+    ViewData["Title"] = "Mənim Tasklarım";
+}
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="utf-8" />
+    <title>Mənim Tasklarım</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f0f4f8;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #1e3a5f, #2d6a9f);
+            padding: 14px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+            .navbar .brand {
+                font-size: 18px;
+                font-weight: 700;
+            }
+
+            .navbar .nav-links a {
+                color: white;
+                text-decoration: none;
+                margin-left: 20px;
+                font-size: 14px;
+                opacity: 0.85;
+                transition: opacity 0.2s;
+            }
+
+                .navbar .nav-links a:hover {
+                    opacity: 1;
+                }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .page-header h2 {
+            color: #1e3a5f;
+            font-size: 22px;
+            margin-bottom: 24px;
+        }
+
+        .btn {
+            padding: 9px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: opacity 0.2s;
+        }
+
+            .btn:hover {
+                opacity: 0.85;
+            }
+
+        .btn-warning {
+            background: #f39c12;
+            color: white;
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+            color: white;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        thead {
+            background: linear-gradient(135deg, #1e3a5f, #2d6a9f);
+            color: white;
+        }
+
+        th, td {
+            padding: 14px 18px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        tbody tr:hover {
+            background: #f7fafc;
+        }
+
+        tbody tr:not(:last-child) td {
+            border-bottom: 1px solid #eee;
+        }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-new {
+            background: #d4edff;
+            color: #1a6fa8;
+        }
+
+        .badge-done {
+            background: #d4f5e9;
+            color: #1a7a4a;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 40px;
+            color: #888;
+            font-size: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <span class="brand">📋 Task Manager</span>
+        <div class="nav-links">
+            <a href="/tasks">Bütün Tasklar</a>
+            <a href="/tasks/my">Mənim Tasklarım</a>
+            <a href="/Account/Logout">Çıxış (@User.Identity!.Name)</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h2>Mənim Tasklarım</h2>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="empty">📭 Heç bir task tapılmadı.</div>
+        }
+        else
+        {
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Başlıq</th>
+                        <th>Status</th>
+                        <th>Əməliyyat</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var task in Model)
+                    {
+                        <tr>
+                            <td>@task.Id</td>
+                            <td>@task.Title</td>
+                            <td>
+                                <span class="badge @(task.Status == "Done" ? "badge-done" : "badge-new")">
+                                    @task.Status
+                                </span>
+                            </td>
+                            <td>
+                                <a href="/tasks/edit/@task.Id" class="btn btn-warning">Düzəlt</a>
+                                <a href="/tasks/delete/@task.Id" class="btn btn-danger">Sil</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+
+</body>
+</html>
